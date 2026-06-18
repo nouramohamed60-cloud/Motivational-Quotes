@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Motivational Quotes Bottle",
+  "description": "An interactive web game where players tap a magical glowing bottle to extract and open inspiring vintage-style motivational scrolls in Arabic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
