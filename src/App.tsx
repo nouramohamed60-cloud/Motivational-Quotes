@@ -91,6 +91,11 @@ export default function App() {
   const handleDrawQuote = () => {
     if (isDrawing || isScrollOpen) return;
 
+    // Play music on first interaction (drawing a card) if not already playing
+    if (!isPlaying) {
+      playAudio();
+    }
+
     setIsDrawing(true);
     
     // Increment burst trigger to spray particles
@@ -162,7 +167,7 @@ export default function App() {
       {/* Background Music and Controls */}
       <audio
         ref={audioRef}
-        src="/bg_music.mp3"
+        src={`${(import.meta as any).env.BASE_URL.replace(/\/$/, "")}/bg_music.mp3`}
         loop
         preload="auto"
         autoPlay
