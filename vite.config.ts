@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: "/Motivational-Quotes/",
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
