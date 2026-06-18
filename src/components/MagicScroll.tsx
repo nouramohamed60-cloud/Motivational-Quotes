@@ -12,19 +12,17 @@ interface MagicScrollProps {
 
 export default function MagicScroll({ quote, onReset, isOpen }: MagicScrollProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const exportCardRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
 
   if (!quote) return null;
 
   const downloadCard = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!cardRef.current) return;
+    if (!exportCardRef.current) return;
     setIsDownloading(true);
     try {
-      const dataUrl = await toPng(cardRef.current, {
-        filter: (node) => {
-          return !(node instanceof HTMLElement && node.id === 'download-quote-btn');
-        },
+      const dataUrl = await toPng(exportCardRef.current, {
         backgroundColor: 'transparent',
         cacheBust: true,
         pixelRatio: 2,
@@ -200,6 +198,78 @@ export default function MagicScroll({ quote, onReset, isOpen }: MagicScrollProps
               </button>
             </motion.div>
           </motion.div>
+
+          {/* HIDDEN EXPORT CARD SPECIFICALLY CONFIGURED TO CAPTURE THE FULL HEIGHT UNLIMITED QUOTE */}
+          <div 
+            style={{ 
+              position: 'fixed', 
+              left: '-9999px', 
+              top: '0px', 
+              width: '512px', 
+              opacity: 1, 
+              visibility: 'visible', 
+              pointerEvents: 'none',
+              zIndex: -1000 
+            }}
+          >
+            <div 
+              ref={exportCardRef}
+              className="relative w-full flex flex-col items-center justify-center py-10 px-8 min-h-[300px] select-none"
+              style={{ backgroundColor: 'transparent' }}
+            >
+              {/* 1. Underlying Parchment Paper Body */}
+              <div className="absolute inset-0 scroll-parchment-frosted rounded-[10px] overflow-hidden z-0">
+                {/* Vintage paper texture lines overlay */}
+                <div 
+                  className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
+                  style={{
+                    backgroundImage: `repeating-linear-gradient(0deg, #000, #000 1px, transparent 1px, transparent 12px)`
+                  }}
+                />
+                {/* Side shadow vignettes simulate curling paper */}
+                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#e0d0b0]/30 to-transparent pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#e0d0b0]/30 to-transparent pointer-events-none" />
+              </div>
+
+              {/* 2. Left Roller Spindle */}
+              <div className="absolute top-[-10px] bottom-[-10px] left-[-12px] w-6 rounded-md bg-[#3e342a] shadow-xl border-x border-[#2c221a] flex flex-col justify-between items-center py-2 z-10">
+                {/* Spindle gold end caps */}
+                <div className="w-7 h-2.5 rounded-sm bg-gradient-to-r from-[#d4af37] to-[#aa841f] border border-[#d4af37]/30 -mt-1 shadow" />
+                {/* Vintage ribbon wrap detail */}
+                <div className="w-6 h-5 bg-[#d4af37]/15 border-y border-stone-900" />
+                <div className="w-7 h-2.5 rounded-sm bg-gradient-to-r from-[#d4af37] to-[#aa841f] border border-[#d4af37]/30 -mb-1 shadow" />
+              </div>
+
+              {/* 3. Right Roller Spindle */}
+              <div className="absolute top-[-10px] bottom-[-10px] right-[-12px] w-6 rounded-md bg-[#3e342a] shadow-xl border-x border-[#2c221a] flex flex-col justify-between items-center py-2 z-10">
+                {/* Spindle gold end caps */}
+                <div className="w-7 h-2.5 rounded-sm bg-gradient-to-r from-[#aa841f] to-[#d4af37] border border-[#d4af37]/30 -mt-1 shadow" />
+                {/* Vintage ribbon wrap detail */}
+                <div className="w-6 h-5 bg-[#d4af37]/15 border-y border-stone-900" />
+                <div className="w-7 h-2.5 rounded-sm bg-gradient-to-r from-[#aa841f] to-[#d4af37] border border-[#d4af37]/30 -mb-1 shadow" />
+              </div>
+
+              {/* 4. Scroll Content (Fixed width and fully expanded height) */}
+              <div className="relative z-20 w-full text-center flex flex-col items-center justify-center p-6">
+                {/* Vintage Crest Motif in Gold */}
+                <div className="flex items-center justify-center mb-4">
+                  <div className="w-8 h-[1px] bg-[#8b6b4e]/20" />
+                  <div className="text-[#8b6b4e] mx-3">
+                    <Compass className="w-6 h-6 opacity-80" />
+                  </div>
+                  <div className="w-8 h-[1px] bg-[#8b6b4e]/20" />
+                </div>
+
+                {/* The Arabic Quote Body adjusted to #2a2118 - NO max-height or scrollbar classes */}
+                <blockquote 
+                  className="text-[#2a2118] text-2xl md:text-3xl font-extrabold leading-relaxed tracking-wide px-6 text-center"
+                  style={{ fontFamily: 'var(--font-sans)', direction: 'rtl' }}
+                >
+                  “{quote.text}”
+                </blockquote>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </AnimatePresence>

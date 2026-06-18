@@ -67,10 +67,16 @@ export default function App() {
   // Safe fallback: trigger playback on very first window interaction in sandboxed environments
   useEffect(() => {
     const handleFirstInteraction = () => {
-      if (audioRef.current && !isPlaying) {
-        playAudio();
+      if (audioRef.current) {
+        audioRef.current.play()
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(err => {
+            console.log("First interaction play failed:", err);
+          });
       }
-      // Remove listeners once triggers have been set
+      // Remove listeners once triggers have been set (only once per application lifecycle)
       document.removeEventListener("click", handleFirstInteraction);
       document.removeEventListener("touchstart", handleFirstInteraction);
     };
@@ -82,7 +88,7 @@ export default function App() {
       document.removeEventListener("click", handleFirstInteraction);
       document.removeEventListener("touchstart", handleFirstInteraction);
     };
-  }, [isPlaying]);
+  }, []); // Empty dependency array ensures this listener is set up ONLY ONCE on mount
 
   // Stats
   const totalQuotesCount = MOTIVATIONAL_QUOTES.length;
@@ -90,11 +96,6 @@ export default function App() {
 
   const handleDrawQuote = () => {
     if (isDrawing || isScrollOpen) return;
-
-    // Play music on first interaction (drawing a card) if not already playing
-    if (!isPlaying) {
-      playAudio();
-    }
 
     setIsDrawing(true);
     
